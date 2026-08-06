@@ -110,10 +110,9 @@ cubes.Cube.prototype.cvdim_dim = function(dimensionString) {
 cubes.Cube.prototype.dimensionPartsFromCut = function(cut) {
 	var parts = this.dimensionParts(cut.dimension);
 
-	// Depth is the number of hierarchy levels the cut addresses, i.e. the number of path parts in its
-	// first value. Both separators must be split with the escape-aware helper: a value holding a
-	// literal ';' or ',' carries it escaped as '\;' / '\,', and counting those as separators overstates
-	// the depth and indexes past the end of hierarchy.levels.
+	// Depth is the number of hierarchy levels the cut addresses: the number of path parts in its first
+	// value. A literal ';' or ',' inside a value is escaped as '\;' / '\,', so both separators need the
+	// escape-aware split rather than a plain one.
 	var firstValue = cubes._split_with_negative_lookbehind(cut.value, cubes.SET_CUT_SEPARATOR, '\\')[0];
 	var depth = cubes._split_with_negative_lookbehind(firstValue, cubes.PATH_STRING_SEPARATOR, '\\').length;
 
