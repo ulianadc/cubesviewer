@@ -109,7 +109,13 @@ angular.module('cv.views.cube').controller("CubesViewerViewsCubeController", ['$
 				$scope.$broadcast("ViewRefresh", $scope.view);
 			}
 		}
-		$scope.refreshView = _.debounce(refreshView, 300);
+		var debouncedRefreshView = _.debounce(refreshView, 300);
+		$scope.refreshView = function() {
+			// Params have already changed, so a response landing inside the debounce window would be drawn against
+			// them (e.g. an old x-axis yields a column with no name or field); invalidate in-flight requests now.
+			$scope.newViewStateKey();
+			debouncedRefreshView();
+		};
 
 	$scope.setViewMode = function(mode) {
 		// TODO: Remove setViewMode call on the controller
